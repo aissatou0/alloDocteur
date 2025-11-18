@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Allo Docteur – Prise de rendez-vous médical en ligne</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" data-view-target="login">
+  <!-- Logo officiel Allo Docteur -->
+  <img src="assets/logo-allo-docteur.svg"
+       alt="Allo Docteur"
+       class="brand-logo" />
+  <span class="brand-text">
+    <span class="brand-title">Allo Docteur</span>
+    <span class="brand-subtitle">Votre santé, en quelques clics</span>
+  </span>
+</a>
+
+
+      <nav class="main-nav">
+        <!-- PATIENT uniquement -->
+        <a href="#" data-view-target="home" data-role="patient">Rechercher un soin</a>
+        <a href="#" data-view-target="patient-dashboard" data-role="patient">Mes rendez-vous</a>
+        <a href="#" data-view-target="patient-messages" data-role="patient">Messages</a>
+        <a href="#" data-view-target="patient-profile" data-role="patient">Mon profil</a>
+
+        <!-- MEDECIN uniquement -->
+        <a href="#" data-view-target="doctor-dashboard" data-role="doctor">Agenda</a>
+        <a href="#" data-view-target="doctor-messages" data-role="doctor">Messages patients</a>
+        <a href="#" data-view-target="doctor-profile-settings" data-role="doctor">Profil cabinet</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn ghost" data-view-target="login">Connexion</button>
+        <button class="btn primary" data-view-target="signup">Créer un compte</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANDEAU STICKY -->
+  <div class="promo-banner">
+    <span class="pill">Nouveau</span>
+    <span>Réservez vos consultations vidéo ou en cabinet 24h/24, 7j/7 avec <strong>Allo Docteur</strong>.</span>
+  </div>
+
+  <main id="app">
+    <!-- VUE ACCUEIL / RECHERCHE (PATIENT) -->
+    <section class="view" data-view="home">
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Accédez aux soins plus facilement</h1>
+          <p>Recherchez un médecin, un spécialiste ou un établissement, et prenez rendez-vous en quelques clics.</p>
+
+          <form id="search-form" class="search-card">
+            <div class="field-group">
+              <label for="search-what">Spécialité, médecin, symptôme</label>
+              <div class="input-with-icon">
+                <span class="icon">🩺</span>
+                <input id="search-what" name="what" type="text"
+                       placeholder="Médecin généraliste, dentiste, mal de dos…" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="search-where">Ville ou code postal</label>
+              <div class="input-with-icon">
+                <span class="icon">📍</span>
+                <input id="search-where" name="where" type="text"
+                       placeholder="Dakar, Paris 75010…" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="search-type">Type de consultation</label>
+              <div class="segmented">
+                <button type="button" class="segmented-btn segmented-btn-active"
+                        data-consultation="presentiel">En cabinet</button>
+                <button type="button" class="segmented-btn"
+                        data-consultation="video">En vidéo</button>
+              </div>
+              <input type="hidden" id="search-type" name="type" value="presentiel" />
+            </div>
+
+            <button type="submit" class="btn primary large full-width">
+              Rechercher
+            </button>
+          </form>
+
+          <div class="reassurance">
+            <div>
+              <span class="icon-badge">✓</span>
+              <p>Prise de rendez-vous gratuite et immédiate</p>
+            </div>
+            <div>
+              <span class="icon-badge">🔒</span>
+              <p>Données médicales sécurisées</p>
+            </div>
+            <div>
+              <span class="icon-badge">⏰</span>
+              <p>Rappels automatiques de vos rendez-vous</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-illustration">
+          <div class="glass-card glass-card-main">
+            <h2>Votre prochain rendez-vous</h2>
+            <p class="glass-subtitle">Exemple d’aperçu patient</p>
+            <div class="glass-row">
+              <div class="avatar avatar-md" data-color="teal">MB</div>
+              <div>
+                <p class="glass-title">Dr Mamadou Ba</p>
+                <p class="glass-text">Médecin généraliste · Dakar Plateau</p>
+              </div>
+              <span class="tag tag-soft">Aujourd’hui · 15:30</span>
+            </div>
+            <button class="btn ghost small full-width">Voir tous mes rendez-vous</button>
+          </div>
+
+          <div class="glass-card glass-card-small">
+            <p class="glass-title">Consultation vidéo</p>
+            <p class="glass-text">Connectez-vous en un clic, depuis votre téléphone ou votre ordinateur.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spécialités -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Besoin d’une idée ?</h2>
+          <p>Choisissez une spécialité ou un motif de consultation courant.</p>
+        </div>
+        <div class="specialties-grid">
+          <button class="chip" data-chip="Médecin généraliste">Médecin généraliste</button>
+          <button class="chip" data-chip="Dentiste">Dentiste</button>
+          <button class="chip" data-chip="Gynécologue">Gynécologue</button>
+          <button class="chip" data-chip="Pédiatre">Pédiatre</button>
+          <button class="chip" data-chip="Dermatologue">Dermatologue</button>
+          <button class="chip" data-chip="Cardiologue">Cardiologue</button>
+          <button class="chip" data-chip="Ophtalmologue">Ophtalmologue</button>
+          <button class="chip" data-chip="Kinésithérapeute">Kinésithérapeute</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE CONNEXION (PAGE PAR DÉFAUT) -->
+    <section class="view view-active" data-view="login">
+      <section class="auth-layout">
+        <div class="auth-card">
+          <h1>Connexion</h1>
+          <p>Choisissez votre espace et accédez à vos fonctionnalités.</p>
+
+          <!-- Onglets = choix du rôle -->
+          <div class="tabs" data-tabs-group="login">
+            <button class="tab tab-active" data-tab="patient">Je suis patient</button>
+            <button class="tab" data-tab="doctor">Je suis médecin</button>
+          </div>
+
+          <form class="form" id="login-form">
+            <div class="field-group">
+              <label for="login-email">Adresse e-mail</label>
+              <input id="login-email" type="email" required placeholder="vous@example.com" />
+            </div>
+            <div class="field-group">
+              <label for="login-password">Mot de passe</label>
+              <input id="login-password" type="password" required placeholder="********" />
+            </div>
+            <div class="field-inline">
+              <label class="checkbox">
+                <input type="checkbox" />
+                <span>Rester connecté</span>
+              </label>
+              <button type="button" class="link-btn">Mot de passe oublié ?</button>
+            </div>
+            <button type="submit" class="btn primary full-width">Se connecter</button>
+          </form>
+
+          <p class="auth-footer">
+            Pas encore de compte ?
+            <button class="link-btn" data-view-target="signup">Créer un compte</button>
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE INSCRIPTION -->
+    <section class="view" data-view="signup">
+      <section class="auth-layout">
+        <div class="auth-card">
+          <h1>Créer un compte</h1>
+          <p>Réservez vos rendez-vous ou gérez votre agenda en ligne.</p>
+
+          <div class="tabs" data-tabs-group="signup">
+            <button class="tab tab-active" data-tab="patient">Compte patient</button>
+            <button class="tab" data-tab="doctor">Compte médecin</button>
+          </div>
+
+          <form class="form" id="signup-form">
+            <div class="columns">
+              <div class="field-group">
+                <label for="signup-firstname">Prénom</label>
+                <input id="signup-firstname" type="text" required />
+              </div>
+              <div class="field-group">
+                <label for="signup-lastname">Nom</label>
+                <input id="signup-lastname" type="text" required />
+              </div>
+            </div>
+            <div class="field-group signup-only-doctor">
+              <label for="signup-specialty">Spécialité (médecin)</label>
+              <input id="signup-specialty" type="text" placeholder="Médecin généraliste, dentiste…" />
+            </div>
+            <div class="field-group">
+              <label for="signup-email">Adresse e-mail</label>
+              <input id="signup-email" type="email" required />
+            </div>
+            <div class="field-group">
+              <label for="signup-password">Mot de passe</label>
+              <input id="signup-password" type="password" required />
+            </div>
+            <div class="field-group">
+              <label class="checkbox">
+                <input type="checkbox" required />
+                <span>J’accepte les conditions générales d’utilisation et la politique de confidentialité.</span>
+              </label>
+            </div>
+            <button type="submit" class="btn primary full-width">Créer mon compte</button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE RÉSULTATS DE RECHERCHE (PATIENT) -->
+    <section class="view" data-view="results">
+      <section class="section section-padded">
+        <div class="section-header">
+          <button class="back-link" data-view-target="home">← Nouvelle recherche</button>
+          <h2>Résultats de recherche</h2>
+          <p id="results-summary">Médecins disponibles près de chez vous.</p>
+        </div>
+
+        <div class="results-layout">
+          <aside class="filters">
+            <h3>Filtres</h3>
+            <label class="checkbox">
+              <input type="checkbox" id="filter-next-3days" />
+              <span>Prochain rendez-vous dans les 3 jours</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="filter-video" />
+              <span>Consultation vidéo disponible</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="filter-new-patients" />
+              <span>Accepte les nouveaux patients</span>
+            </label>
+          </aside>
+
+          <div class="results-list" id="results-list">
+            <!-- Cartes médecins générées en JS -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE PROFIL MÉDECIN / PRISE DE RDV (PATIENT) -->
+    <section class="view" data-view="doctor-profile">
+      <section class="section section-padded">
+        <button class="back-link" data-view-target="results">← Retour aux résultats</button>
+
+        <div class="doctor-profile-header" id="doctor-profile-header">
+          <!-- rempli en JS -->
+        </div>
+
+        <div class="doctor-profile-body">
+          <div class="doctor-main">
+            <div class="tabs" data-tabs-group="doctor-profile">
+              <button class="tab tab-active" data-tab="informations">Informations</button>
+              <button class="tab" data-tab="availabilities">Disponibilités</button>
+              <button class="tab" data-tab="reviews">Avis</button>
+            </div>
+
+            <div class="tab-panel tab-panel-active" data-tab-panel="informations">
+              <h3>Présentation</h3>
+              <p id="doctor-description">
+                Le Dr Allo Docteur accompagne ses patients pour des consultations de suivi, des bilans et des urgences non vitales.
+              </p>
+              <h4>Adresse du cabinet</h4>
+              <p id="doctor-address"></p>
+              <h4>Informations pratiques</h4>
+              <ul class="info-list">
+                <li>Consultations en cabinet et en vidéo</li>
+                <li>Carte bancaire & espèces acceptées</li>
+                <li>Accessible en transports en commun</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel" data-tab-panel="availabilities">
+              <h3>Choisissez un créneau</h3>
+              <p>Sélectionnez un jour puis un horaire parmi les disponibilités proposées.</p>
+              <div id="availabilities-container" class="availabilities-grid">
+                <!-- créneaux générés en JS -->
+              </div>
+            </div>
+
+            <div class="tab-panel" data-tab-panel="reviews">
+              <h3>Avis des patients</h3>
+              <div class="review">
+                <p class="review-title">Très à l’écoute et ponctuel</p>
+                <p class="review-meta">Awa D. · Consultation le 14/11/2025</p>
+                <p class="review-text">
+                  Première consultation via Allo Docteur, tout s’est très bien passé, je recommande vivement.
+                </p>
+              </div>
+              <div class="review">
+                <p class="review-title">Super expérience en téléconsultation</p>
+                <p class="review-meta">Moussa K. · Consultation vidéo</p>
+                <p class="review-text">
+                  J’ai pu avoir un rendez-vous le jour même, sans me déplacer. Interface très simple.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carte récap / réservation -->
+          <aside class="booking-card" id="booking-card">
+            <h3>Réserver un rendez-vous</h3>
+            <div class="field-group">
+              <label>Type de consultation</label>
+              <div class="segmented small">
+                <button type="button" class="segmented-btn segmented-btn-active"
+                        data-book-type="presentiel">En cabinet</button>
+                <button type="button" class="segmented-btn"
+                        data-book-type="video">En vidéo</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="reason">Motif de consultation</label>
+              <select id="reason">
+                <option value="Consultation de suivi">Consultation de suivi</option>
+                <option value="Première consultation">Première consultation</option>
+                <option value="Renouvellement d’ordonnance">Renouvellement d’ordonnance</option>
+                <option value="Résultats d’examens">Résultats d’examens</option>
+              </select>
+            </div>
+
+            <div class="booking-summary">
+              <p><strong>Créneau sélectionné :</strong></p>
+              <p id="booking-slot-summary" class="muted">Aucun créneau sélectionné.</p>
+            </div>
+
+            <button id="booking-confirm-btn" class="btn primary full-width" disabled>
+              Confirmer le rendez-vous
+            </button>
+
+            <p class="booking-note">
+              Vous recevrez un e-mail et un SMS de confirmation avec tous les détails de votre rendez-vous.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+        <!-- VUE PAIEMENT CONSULTATION -->
+    <section class="view" data-view="payment">
+      <section class="section section-center">
+        <div class="payment-card">
+          <h1>Paiement de la consultation</h1>
+          <p id="payment-summary-text">
+            Consultation avec le Dr …
+          </p>
+
+          <div class="payment-summary">
+            <div>
+              <span class="payment-label">Type</span>
+              <span id="payment-type">Consultation en cabinet</span>
+            </div>
+            <div>
+              <span class="payment-label">Date & heure</span>
+              <span id="payment-datetime">Aujourd’hui · 15:30</span>
+            </div>
+            <div>
+              <span class="payment-label">Montant</span>
+              <span id="payment-amount">25 000 FCFA</span>
+            </div>
+          </div>
+
+          <form class="form" id="payment-form">
+            <div class="field-group">
+              <label for="card-name">Titulaire de la carte</label>
+              <input id="card-name" type="text" placeholder="Nom Prénom" required>
+            </div>
+            <div class="field-group">
+              <label for="card-number">Numéro de carte</label>
+              <input id="card-number" type="text" inputmode="numeric"
+                     placeholder="1234 5678 9012 3456" required>
+            </div>
+            <div class="columns">
+              <div class="field-group">
+                <label for="card-expiry">Expiration</label>
+                <input id="card-expiry" type="text" placeholder="MM/AA" required>
+              </div>
+              <div class="field-group">
+                <label for="card-cvc">CVC</label>
+                <input id="card-cvc" type="text" inputmode="numeric" placeholder="123" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="checkbox">
+                <input type="checkbox" />
+                <span>Enregistrer ma carte pour les prochaines consultations</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn primary full-width">
+              Payer maintenant
+            </button>
+            <button type="button" class="btn ghost full-width" id="pay-later-btn">
+              Payer au cabinet
+            </button>
+          </form>
+
+          <p class="payment-note">
+            Paiement sécurisé — aucune transaction réelle n’est effectuée (maquette).
+          </p>
+        </div>
+      </section>
+    </section>
+
+
+    <!-- VUE CONFIRMATION RDV -->
+    <section class="view" data-view="booking-confirmation">
+      <section class="section section-center">
+        <div class="confirmation-card">
+          <div class="confirmation-icon">🎉</div>
+          <h1>Rendez-vous confirmé !</h1>
+          <p id="confirmation-text">
+            Votre rendez-vous a bien été créé.
+          </p>
+          <div class="confirmation-actions">
+            <button class="btn primary" data-view-target="patient-dashboard">
+              Voir mes rendez-vous
+            </button>
+            <button class="btn ghost" data-view-target="home">
+              Revenir à l’accueil
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE TABLEAU DE BORD PATIENT -->
+    <section class="view" data-view="patient-dashboard">
+      <section class="section section-padded">
+        <div class="section-header">
+          <h2>Mes rendez-vous</h2>
+          <p>Gérez vos consultations passées et à venir.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Prochains rendez-vous</h3>
+            <ul id="patient-upcoming" class="appointments-list">
+              <!-- rempli en JS -->
+            </ul>
+            <button class="btn ghost small" data-view-target="home">
+              Prendre un nouveau rendez-vous
+            </button>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Historique</h3>
+            <ul id="patient-history" class="appointments-list">
+              <!-- exemples en JS -->
+            </ul>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Mon profil rapide</h3>
+            <p><strong>Nom :</strong> <span id="patient-summary-name">Exemple Patient</span></p>
+            <p><strong>Email :</strong> <span id="patient-summary-email">patient@example.com</span></p>
+            <p><strong>Téléphone :</strong> <span id="patient-summary-phone">+221 77 000 00 00</span></p>
+            <button class="btn ghost small" data-view-target="patient-profile">Voir mon profil complet</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE PROFIL COMPLET PATIENT -->
+    <section class="view" data-view="patient-profile">
+      <section class="section section-padded">
+        <div class="section-header">
+          <button class="back-link" data-view-target="patient-dashboard">← Retour à mes rendez-vous</button>
+          <h2>Mon profil patient</h2>
+          <p>Gérez vos informations personnelles et médicales.</p>
+        </div>
+
+        <div class="profile-layout">
+          <div class="profile-card">
+            <h3>Informations personnelles</h3>
+            <form class="form" id="patient-profile-form">
+              <div class="columns">
+                <div class="field-group">
+                  <label for="patient-firstname">Prénom</label>
+                  <input id="patient-firstname" type="text" />
+                </div>
+                <div class="field-group">
+                  <label for="patient-lastname">Nom</label>
+                  <input id="patient-lastname" type="text" />
+                </div>
+              </div>
+              <div class="columns">
+                <div class="field-group">
+                  <label for="patient-birthdate">Date de naissance</label>
+                  <input id="patient-birthdate" type="date" />
+                </div>
+                <div class="field-group">
+                  <label for="patient-phone">Téléphone</label>
+                  <input id="patient-phone" type="tel" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="patient-email">Adresse e-mail</label>
+                <input id="patient-email" type="email" />
+              </div>
+              <div class="field-group">
+                <label for="patient-address">Adresse</label>
+                <input id="patient-address" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="patient-insurance">Couverture / Mutuelle</label>
+                <input id="patient-insurance" type="text" placeholder="Mutuelle, assurance, etc." />
+              </div>
+              <button type="submit" class="btn primary">Enregistrer mes informations</button>
+            </form>
+          </div>
+
+          <div class="profile-card">
+            <h3>Préférences</h3>
+            <form class="form">
+              <div class="field-group">
+                <label class="checkbox">
+                  <input type="checkbox" checked />
+                  <span>Recevoir des rappels par SMS</span>
+                </label>
+              </div>
+              <div class="field-group">
+                <label class="checkbox">
+                  <input type="checkbox" checked />
+                  <span>Recevoir des rappels par e-mail</span>
+                </label>
+              </div>
+              <div class="field-group">
+                <label class="checkbox">
+                  <input type="checkbox" />
+                  <span>Autoriser la consultation vidéo par défaut</span>
+                </label>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE MESSAGERIE PATIENT -->
+    <section class="view" data-view="patient-messages">
+      <section class="section section-padded">
+        <div class="section-header">
+          <button class="back-link" data-view-target="patient-dashboard">← Retour à mes rendez-vous</button>
+          <h2>Messages</h2>
+          <p>Discutez avec vos médecins en toute sécurité.</p>
+        </div>
+
+        <div class="messages-layout">
+          <aside class="conversation-list-card">
+            <h3>Conversations</h3>
+            <ul id="patient-conversations" class="conversation-list">
+              <!-- listée en JS -->
+            </ul>
+          </aside>
+
+          <div class="chat-card">
+            <div class="chat-header">
+              <div>
+                <p class="chat-title" id="patient-chat-title">Dr Mamadou Ba</p>
+                <p class="chat-subtitle">Médecin généraliste · Dakar Plateau</p>
+              </div>
+            </div>
+            <div class="chat-messages" id="patient-chat-messages">
+              <!-- bulles en JS -->
+            </div>
+            <form class="chat-input-row" id="patient-message-form">
+              <input type="text" id="patient-message-input" placeholder="Écrire un message…" autocomplete="off" />
+              <button type="submit" class="btn primary small">Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE TABLEAU DE BORD MÉDECIN -->
+    <section class="view" data-view="doctor-dashboard">
+      <section class="section section-padded">
+        <div class="section-header">
+          <h2>Mon agenda</h2>
+          <p>Visualisez et organisez vos rendez-vous.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Agenda du jour</h3>
+            <table class="table" id="doctor-today">
+              <thead>
+                <tr>
+                  <th>Heure</th>
+                  <th>Patient</th>
+                  <th>Motif</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- lignes en JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Rendez-vous à venir</h3>
+            <table class="table" id="doctor-upcoming">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Heure</th>
+                  <th>Patient</th>
+                  <th>Motif</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- lignes en JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Mon cabinet</h3>
+            <p><strong>Nom du cabinet :</strong> <span id="doctor-summary-practice">Cabinet Médical Allo Docteur</span></p>
+            <p><strong>Adresse :</strong> <span id="doctor-summary-address">Dakar Plateau</span></p>
+            <p><strong>Spécialité :</strong> <span id="doctor-summary-specialty">Médecin généraliste</span></p>
+            <button class="btn ghost small" data-view-target="doctor-profile-settings">Modifier mes informations</button>
+          </div>
+            <button class="btn ghost small" data-view-target="doctor-profile-settings">Modifier mes informations</button>
+            <button class="btn ghost small" data-view-target="doctor-agenda-settings">Mettre à jour mon agenda</button>
+
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE PROFIL CABINET MÉDECIN -->
+    <section class="view" data-view="doctor-profile-settings">
+      <section class="section section-padded">
+        <div class="section-header">
+          <button class="back-link" data-view-target="doctor-dashboard">← Retour à l’agenda</button>
+          <h2>Profil cabinet</h2>
+          <p>Configurez vos informations visibles par les patients.</p>
+        </div>
+
+        <div class="profile-layout">
+          <div class="profile-card">
+            <h3>Informations générales</h3>
+            <form class="form" id="doctor-profile-form">
+              <div class="field-group">
+                <label for="doctor-name">Nom & prénom</label>
+                <input id="doctor-name" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="doctor-specialty">Spécialité</label>
+                <input id="doctor-specialty" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="doctor-practice">Nom du cabinet</label>
+                <input id="doctor-practice" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="doctor-address">Adresse</label>
+                <input id="doctor-address-settings" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="doctor-city">Ville</label>
+                <input id="doctor-city" type="text" />
+              </div>
+              <button type="submit" class="btn primary">Enregistrer le profil</button>
+            </form>
+          </div>
+
+          <div class="profile-card">
+            <h3>Paramètres de consultation</h3>
+            <form class="form">
+              <div class="field-group">
+                <label class="checkbox">
+                  <input type="checkbox" checked />
+                  <span>Consultation en cabinet</span>
+                </label>
+              </div>
+              <div class="field-group">
+                <label class="checkbox">
+                  <input type="checkbox" checked />
+                  <span>Consultation vidéo</span>
+                </label>
+              </div>
+              <div class="field-group">
+                <label for="doctor-hours">Horaires (exemple)</label>
+                <input id="doctor-hours" type="text" value="Lun–Ven · 08:30 – 18:30" />
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+        <!-- VUE PARAMETRAGE AGENDA MEDECIN -->
+    <section class="view" data-view="doctor-agenda-settings">
+      <section class="section section-padded">
+        <div class="section-header">
+          <button class="back-link" data-view-target="doctor-dashboard">← Retour à l’agenda</button>
+          <h2>Mettre à jour mon agenda</h2>
+          <p>Définissez vos créneaux de consultation pour chaque jour.</p>
+        </div>
+
+        <div class="profile-layout">
+          <div class="profile-card">
+            <h3>Créneaux disponibles</h3>
+            <form class="form" id="doctor-agenda-form">
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0;">
+                Indiquez les heures séparées par des virgules (ex : <em>09:00, 10:30, 14:00</em>).
+              </p>
+
+              <div class="field-group">
+                <label for="schedule-day-0">Aujourd’hui</label>
+                <input id="schedule-day-0" type="text">
+              </div>
+
+              <div class="field-group">
+                <label for="schedule-day-1">Demain</label>
+                <input id="schedule-day-1" type="text">
+              </div>
+
+              <div class="field-group">
+                <label for="schedule-day-2">Lundi</label>
+                <input id="schedule-day-2" type="text">
+              </div>
+
+              <div class="field-group">
+                <label for="schedule-day-3">Mardi</label>
+                <input id="schedule-day-3" type="text">
+              </div>
+
+              <div class="field-group">
+                <label for="schedule-day-4">Mercredi</label>
+                <input id="schedule-day-4" type="text">
+              </div>
+
+              <button type="submit" class="btn primary">Enregistrer mon agenda</button>
+            </form>
+          </div>
+
+          <div class="profile-card">
+            <h3>Aperçu patient</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);">
+              Une fois enregistré, votre nouvel agenda sera automatiquement affiché
+              sur votre page publique côté patient (profil médecin & prise de rendez-vous).
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VUE MESSAGERIE MÉDECIN -->
+    <section class="view" data-view="doctor-messages">
+      <section class="section section-padded">
+        <div class="section-header">
+          <button class="back-link" data-view-target="doctor-dashboard">← Retour à l’agenda</button>
+          <h2>Messages patients</h2>
+          <p>Répondez aux questions de vos patients.</p>
+        </div>
+
+        <div class="messages-layout">
+          <aside class="conversation-list-card">
+            <h3>Conversations</h3>
+            <ul id="doctor-conversations" class="conversation-list">
+              <!-- listée en JS -->
+            </ul>
+          </aside>
+
+          <div class="chat-card">
+            <div class="chat-header">
+              <div>
+                <p class="chat-title" id="doctor-chat-title">Exemple Patient</p>
+                <p class="chat-subtitle">Patient Allo Docteur</p>
+              </div>
+            </div>
+            <div class="chat-messages" id="doctor-chat-messages">
+              <!-- bulles en JS -->
+            </div>
+            <form class="chat-input-row" id="doctor-message-form">
+              <input type="text" id="doctor-message-input" placeholder="Écrire un message…" autocomplete="off" />
+              <button type="submit" class="btn primary small">Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="brand-footer">Allo Docteur</p>
+        <p>Plateforme de prise de rendez-vous médicaux en ligne.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Aide</a>
+        <a href="#">Conditions d’utilisation</a>
+        <a href="#">Politique de confidentialité</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
